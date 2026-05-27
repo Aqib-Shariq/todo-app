@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyTodos — Task Manager</title>
+  <meta name="description" content="A clean, fast task manager with tags, due dates, and local persistence." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header class="app-header">
+    <div class="header-inner">
+      <h1 class="app-title">my<span>todos</span></h1>
+      <div class="header-stats" id="headerStats"></div>
+    </div>
+  </header>
+
+  <!-- ── MAIN ── -->
+  <main class="app-main">
+
+    <!-- Input Card -->
+    <section class="input-card" aria-label="Add new task">
+      <div class="input-row">
+        <input
+          class="main-input"
+          id="taskInput"
+          type="text"
+          placeholder="What needs to be done?"
+          autocomplete="off"
+          aria-label="New task description"
+          maxlength="200"
+        />
+        <button class="add-btn" id="addBtn" aria-label="Add task">+</button>
+      </div>
+      <div class="meta-row">
+        <select class="meta-select" id="tagSelect" aria-label="Task tag">
+          <option value="">no tag</option>
+          <option value="work">work</option>
+          <option value="personal">personal</option>
+          <option value="urgent">urgent</option>
+        </select>
+        <input
+          class="date-input"
+          type="date"
+          id="dueDate"
+          aria-label="Due date"
+          style="color-scheme:dark;"
+        />
+      </div>
+    </section>
+
+    <!-- Progress Bar -->
+    <div class="progress-wrap" id="progressWrap" aria-label="Completion progress">
+      <div class="progress-label">
+        <span id="progressText">no tasks yet</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progressBar">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <nav class="filter-bar" aria-label="Filter tasks">
+      <button class="filter-btn active" data-filter="all">all</button>
+      <button class="filter-btn" data-filter="active">active</button>
+      <button class="filter-btn" data-filter="done">done</button>
+      <button class="filter-btn" data-filter="work">work</button>
+      <button class="filter-btn" data-filter="personal">personal</button>
+      <button class="filter-btn" data-filter="urgent">urgent</button>
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">&#9906;</span>
+        <input
+          class="search-input"
+          id="searchInput"
+          type="search"
+          placeholder="search..."
+          aria-label="Search tasks"
+        />
+      </div>
+    </nav>
+
+    <!-- Section Label -->
+    <p class="section-label" id="listLabel">all tasks</p>
+
+    <!-- Todo List -->
+    <ul class="todo-list" id="todoList" aria-label="Task list" aria-live="polite"></ul>
+
+    <!-- Clear Completed -->
+    <div class="bottom-bar" id="clearWrap" style="display:none;">
+      <button class="clear-btn" id="clearBtn">clear completed</button>
+    </div>
+
+  </main>
+
+  <!-- ── EDIT MODAL ── -->
+  <div class="modal-overlay" id="editModal" role="dialog" aria-modal="true" aria-label="Edit task">
+    <div class="modal">
+      <h2 class="modal-title">edit task</h2>
+      <input class="modal-input" id="editText" type="text" placeholder="Task description" maxlength="200" aria-label="Edit task description" />
+      <div class="modal-meta">
+        <select class="meta-select" id="editTag" aria-label="Edit tag">
+          <option value="">no tag</option>
+          <option value="work">work</option>
+          <option value="personal">personal</option>
+          <option value="urgent">urgent</option>
+        </select>
+        <input class="date-input" type="date" id="editDue" aria-label="Edit due date" style="color-scheme:dark;" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="cancelBtn">cancel</button>
+        <button class="btn-save"   id="saveBtn">save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST ── -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/Todo.js"></script>
+  <script src="js/TodoRepository.js"></script>
+  <script src="js/TodoService.js"></script>
+  <script src="js/TodoView.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
